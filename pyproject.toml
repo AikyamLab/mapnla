@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mapnla"
+version = "1.0.0"
+description = "Linear maps that let a frozen natural language autoencoder explain and steer a vision-language model"
+requires-python = ">=3.10"
+dependencies = [
+    "torch==2.10.0",
+    "torchvision==0.25.0",
+    "safetensors==0.8.0",
+    "pyyaml==6.0.3",
+]
+
+[project.optional-dependencies]
+# Every step except the Gemma-4-12B forward passes (Python 3.10, CUDA 12.8).
+main = [
+    "transformers==4.57.1",
+    "accelerate==1.11.0",
+    "tokenizers==0.22.2",
+    "huggingface-hub==0.36.2",
+    "numpy==2.2.6",
+    "pillow==12.3.0",
+    "orjson==3.11.3",
+    "anthropic==2.3.0",
+]
+# The Gemma-4-12B forward passes (steps 1, 2 and 7; Python 3.12, CUDA 12.8), in a second environment.
+gemma4 = [
+    "transformers @ git+https://github.com/huggingface/transformers@0a83ff7f7b48352123dc509838235925abbe7c40",
+    "accelerate==1.15.0",
+    "tokenizers==0.23.3",
+    "huggingface-hub==2.4.0",
+    "numpy==2.5.4",
+    "pillow==13.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

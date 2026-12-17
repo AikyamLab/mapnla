@@ -1,0 +1,29 @@
+# Settings of the paper's experiments.
+
+prompt: Describe this image.               # the VLM reads every image with this prompt before its activations are pooled
+question: What is the object inside the red box? Answer with one or two words.
+max_new_tokens: 170                         # explanation length, greedy
+answer_tokens: 8                            # VLM answer length, greedy
+alphas: [0.1, 0.5, 1.0, 2.0]                # steering strengths
+seed: 0
+judge: claude-haiku-5-5                     # object mention on the Visual Genome test regions
+
+ridge:                                      # lambda grids, picked by the mean validation cosine
+  av: [1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1, 1.0, 10.0, 100.0]
+  ar: [1.0e-3, 1.0e-2, 1.0e-1, 1.0, 10.0, 100.0]
+
+batch:
+  explain: {qwen: 64, gemma: 32}            # explanations per AV forward pass, by NLA
+  text: {qwen: 128, gemma: 64}              # descriptions per forward pass, by NLA
+
+# Per VLM: the aligned layer that the AV-map reads, the steering layer and its reported strength, images per forward pass
+# when pooling activations, and images per forward pass when asking the VLM on a 141 GB GPU (scaled to the GPU's memory).
+# Layer L is the output of decoder layer L. bf16 activations depend on the batch sizes.
+vlms:
+  qwen2.5-vl-7b: {layer: 20, steer_layer: 20, steer_alpha: 1.0, pool_batch: 8, ask_batch: 128}
+  qwen2.5-vl-3b: {layer: 26, steer_layer: 26, steer_alpha: 1.0, pool_batch: 8, ask_batch: 128}
+  qwen2.5-vl-32b: {layer: 46, steer_layer: 46, steer_alpha: 1.0, pool_batch: 2, ask_batch: 64}
+  qwen3-vl-8b: {layer: 26, steer_layer: 26, steer_alpha: 1.0, pool_batch: 8, ask_batch: 128}
+  gemma-3-12b: {layer: 32, steer_layer: 12, steer_alpha: 0.1, pool_batch: 16, ask_batch: 128}
+  gemma-3-4b: {layer: 24, steer_layer: 8, steer_alpha: 0.1, pool_batch: 16, ask_batch: 128}
+  gemma-4-12b: {layer: 32, steer_layer: 12, steer_alpha: 0.5, pool_batch: 8, ask_batch: 64}

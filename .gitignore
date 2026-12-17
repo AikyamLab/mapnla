@@ -1,0 +1,6 @@
+outputs/
+external/
+data/chair_synonyms.txt
+data/visual_genome/
+__pycache__/
+*.egg-info/
