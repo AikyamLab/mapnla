@@ -115,6 +115,6 @@ scripts/        one script per step, and demo.py
 jobs/           reproduce.sh
 ```
 
-## Third-party material
+## License
 
-The NLA checkpoints and `nla_inference.py` come from the NLA release (Apache-2.0). The CHAIR synonym list comes from Rohrbach et al. (2018). Visual Genome and COCO remain under their own terms.
+The code is released under the MIT license (see `LICENSE`). The NLA checkpoints and `nla_inference.py` come from the NLA release (Apache-2.0). The CHAIR synonym list comes from Rohrbach et al. (2018). Visual Genome and COCO, and the region index files built from them, remain under their own terms.
